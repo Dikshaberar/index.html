@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Samarth Official Data Q&A System</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eaf3fa;
+    }
+    .container {
+      max-width: 600px;
+      margin: 48px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(80,140,180,0.11);
+      padding: 24px 32px 32px 32px;
+      position: relative;
+    }
+    h1 {
+      color: #2367b2;
+      font-size: 2.1em;
+      margin-bottom: 8px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: #3e687c;
+      font-size: 1em;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .input-box {
+      background: #eaf3fa;
+      border-radius: 16px;
+      padding: 18px 18px 12px 18px;
+      margin-bottom: 18px;
+      border: 1px solid #d3e5f8;
+      box-sizing: border-box;
+    }
+    .input-box label {
+      font-weight: 700;
+      margin-right: 5px;
+      color: #124572;
+    }
+    .input-box input[type="file"] {
+      margin-right: 14px;
+    }
+    .input-box button {
+      background: #2577cd;
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .input-box button:hover {
+      background: #185ca2;
+    }
+    .welcome-box {
+      background: #deecfe;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      color: #144067;
+      font-size: 1em;
+    }
+    .question-area {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0;
+    }
+    .question-area input {
+      flex: 1;
+      font-size: 1em;
+      padding: 10px 15px;
+      border: 1px solid #c4d8f8;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+      background: #f5fbff;
+      margin-right: 0;
+      transition: border .2s;
+    }
+    .question-area input:focus {
+      border-color: #2577cd;
+    }
+    .question-area button {
+      border-radius: 0 8px 8px 0;
+      border: none;
+      background: #2577cd;
+      color: #fff;
+      font-size: 1.05em;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .question-area button:hover {
+      background: #185ca2;
+    }
+    .answer-box {
+      margin-top: 18px;
+      background: #eaf3fa;
+      border-radius: 12px;
+      padding: 15px;
+      color: #2367b2;
+      min-height: 38px;
+    }
+    .footer {
+      font-size: .98em;
+      color: #436191;
+      text-align: center;
+      margin-top: 28px;
+    }
+    .footer a {
+      color: #2367b2;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Samarth Official Data Q&amp;A System</h1>
+    <div class="subtitle">Agriculture &amp; Climate Answers for All Indian States &amp; UTs — Government Verified Data Only</div>
+    <form class="input-box">
+      <label>Load Crop Production CSV:</label>
+      <input type="file" id="cropCsv" accept=".csv" />
+      <label>CSV:</label>
+      <input type="file" id="rainCsv" accept=".csv" />
+      <button type="button" onclick="handleRainfall()">Load Rainfall</button>
+    </form>
+    <div class="welcome-box">
+      Welcome! To get started, please load the official Crop and Rainfall CSV files.<br>
+      Then, type questions like <b>"Show wheat production and rainfall in Telangana for 2023"</b>.<br>
+      Answers will be backed by official government datasets and cited accordingly.
+    </div>
+    <div class="question-area">
+      <input type="text" id="userQuestion" placeholder="Type your question here..." />
+      <button type="button" onclick="handleAsk()">Ask</button>
+    </div>
+    <div class="answer-box" id="answerBox"></div>
+    <div class="footer">
+      All facts sourced strictly from <a href="https://data.gov.in" target="_blank">data.gov.in</a> and other Indian government official portals.
+    </div>
+  </div>
+  <script>
+    function handleRainfall() {
+      alert('Rainfall CSV loaded (simulated). In a full system, this would parse and integrate government rainfall data.');
+    }
+    function handleAsk() {
+      const q = document.getElementById('userQuestion').value.trim();
+      const abox = document.getElementById('answerBox');
+      if (!q) {
+        abox.textContent = 'Please enter a question.';
+        return;
+      }
+      // Simulated response logic. You can extend this if demoing!
+      abox.innerHTML = `<b>Answer:</b> <br/>
+          <i>Sorry, this is a demo. To get real answers, connect backend logic to live government datasets.</i> <br/>
+          <span style="color:#666;font-size:.94em;">[Demo: Your question has been received. In a real deployment, the system would fetch data from data.gov.in and cite source datasets here.]</span>`;
+    }
+  </script>
+</body>
+</html>
